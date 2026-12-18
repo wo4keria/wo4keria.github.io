@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美俄欧日勘察加半岛地震修正_勘察加地震监测数据修正_地震预警参数修订</title>
+<meta name="description" content="美俄欧日勘察加半岛地震修正专题：四国地震机构对勘察加半岛地震震级、震源深度与 rupture 参数的修正追踪与对比解读。">
+<meta name="keywords" content="美俄欧日勘察加半岛地震修正,勘察加半岛地震,地震震级修正,震源深度修正,地震预警参数修订,太平洋板块俯冲带">
+<meta name="theme-color" content="#0e4d6b">
+<link rel="canonical" href="https://www.kamchatka-quake-revision.cn/">
+<meta property="og:title" content="美俄欧日勘察加半岛地震修正">
+<meta property="og:description" content="追踪美国、俄罗斯、欧洲与日本四地机构对勘察加半岛地震的震级、深度与震源机制修正，解读数据修订背后的地震学逻辑。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.kamchatka-quake-revision.cn/#org",
+      "name": "勘察加半岛地震修正数据观察站",
+      "url": "https://www.kamchatka-quake-revision.cn/",
+      "description": "持续追踪美俄欧日四方机构对勘察加半岛地震参数的修正过程",
+      "areaServed": "勘察加半岛及环太平洋地震带"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.kamchatka-quake-revision.cn/#site",
+      "name": "美俄欧日勘察加半岛地震修正",
+      "url": "https://www.kamchatka-quake-revision.cn/",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://www.kamchatka-quake-revision.cn/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么勘察加半岛地震的震级会被反复修正？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "地震震级修正多发生在震后数小时至数周内。早期速报依赖有限台站与自动算法，随着全球、区域与近场台网数据回传，矩震级与深度解会被重新计算。勘察加半岛地处板块俯冲带，深震与复合震源较多，震源深度与破裂尺度的修正尤为常见。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "美俄欧日四方的修正结果为何存在差异？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "差异主要来自台站分布几何、震相使用数量、速度结构模型与反演频段的选择。四方机构采用的近场台站距离不同，走时残差校正与深度敏感度也不一致，因此震级、深度与震源机制解会出现小幅但可解释的分歧。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "震级修正会影响海啸预警结论吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "会。海啸预警模型对震源深度、破裂长度与滑动量较为敏感，矩震级上调或震源深度向浅部修正，都会改变近场海啸传播的初始振幅估计，因此预警级别与解除时间也可能随之调整。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#0e4d6b;
+  --brand-2:#12739b;
+  --brand-3:#1fa2c4;
+  --accent:#e08b3a;
+  --accent-2:#f2b475;
+  --ink:#12222b;
+  --ink-2:#3b515d;
+  --ink-3:#6b808c;
+  --line:#d7e3ea;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(14,77,107,.10);
+  --shadow-lg:0 18px 48px rgba(14,77,107,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3,h4{line-height:1.32;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,3vw,1.95rem)}
+h3{font-size:clamp(1.08rem,2vw,1.28rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:clamp(1rem,2.2vw,1.18rem);
+  font-weight:800;
+  letter-spacing:.5px;
+  color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+  white-space:nowrap;
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand-3),var(--accent));box-shadow:0 0 0 4px rgba(31,162,196,.16)}
+.menu-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .85rem;font-size:.95rem;cursor:pointer;
+}
+.nav-links{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;margin-left:auto}
+.nav-links a{
+  display:block;padding:.5rem .8rem;border-radius:9px;color:var(--ink-2);font-size:.95rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#e8f4fa;color:var(--brand)}
+.nav-links a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(1200px 500px at 82% 8%,rgba(31,162,196,.55),transparent 62%),
+    radial-gradient(800px 420px at 8% 92%,rgba(224,139,58,.36),transparent 60%),
+    linear-gradient(135deg,#0a3b53 0%,#0e4d6b 52%,#146a8c 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:52px 52px;opacity:.55;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;padding:4rem 0 4.5rem}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.35rem .85rem;border-radius:999px;margin-bottom:1.1rem;letter-spacing:.4px;
+}
+.hero h1{font-size:clamp(1.7rem,4.1vw,3rem);margin-bottom:.7em;letter-spacing:.5px}
+.hero h1 span{color:var(--accent-2)}
+.hero p{font-size:clamp(.98rem,1.6vw,1.1rem);color:#d6ebf4;max-width:38em}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:11px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#28180a;box-shadow:0 10px 24px rgba(224,139,58,.36)}
+.btn-primary:hover{background:var(--accent-2);color:#28180a}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.42)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.stat{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:1rem 1.1rem;backdrop-filter:blur(6px);
+}
+.stat b{display:block;font-size:clamp(1.3rem,3vw,1.85rem);color:#fff;letter-spacing:.5px}
+.stat small{color:#bfdfeb;font-size:.83rem}
+
+/* section */
+section{padding:3.6rem 0}
+.section-head{max-width:52em;margin-bottom:1.9rem}
+.section-head .eyebrow{
+  font-size:.82rem;font-weight:800;letter-spacing:1.6px;color:var(--brand-3);
+  text-transform:uppercase;margin-bottom:.5rem;display:block;
+}
+.section-head p{color:var(--ink-2);margin-bottom:0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* grid cards */
+.grid{display:grid;gap:1.3rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem 1.45rem;box-shadow:var(--shadow);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#b9d8e6}
+.card h3{color:var(--brand)}
+.card p{color:var(--ink-2);font-size:.96rem;margin-bottom:.5rem}
+.card .meta{font-size:.8rem;color:var(--ink-3);display:flex;gap:.6rem;flex-wrap:wrap}
+.badge{
+  display:inline-block;font-size:.75rem;font-weight:700;padding:.16rem .55rem;border-radius:6px;
+  background:#e7f3f9;color:var(--brand-2);border:1px solid #c5e2ee;
+}
+.badge.orange{background:#fdf1e4;color:#a15c14;border-color:#f3d5b3}
+
+/* institution cards */
+.inst{position:relative;overflow:hidden}
+.inst .flagline{height:5px;border-radius:5px;margin-bottom:.95rem;background:linear-gradient(90deg,var(--brand-3),var(--accent))}
+.inst .inst-name{font-weight:800;color:var(--ink);font-size:1.02rem;margin-bottom:.3rem}
+.inst table{width:100%;border-collapse:collapse;margin:.8rem 0 .7rem;font-size:.9rem}
+.inst table th,.inst table td{padding:.42rem .3rem;border-bottom:1px dashed var(--line);text-align:left}
+.inst table th{color:var(--ink-3);font-weight:600;width:42%}
+.inst table td{color:var(--ink);font-weight:700}
+
+/* table */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+table.compare{width:100%;border-collapse:collapse;min-width:680px;font-size:.93rem}
+table.compare caption{text-align:left;padding:1rem 1.2rem .2rem;font-weight:800;color:var(--brand);caption-side:top}
+table.compare th,table.compare td{padding:.8rem 1rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.compare thead th{background:#eaf4f9;color:var(--brand);font-weight:800;white-space:nowrap}
+table.compare tbody tr:hover{background:#f6fbfd}
+table.compare td:first-child{font-weight:700;color:var(--ink)}
+
+/* filter */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.5rem}
+.search-box{flex:1 1 240px;position:relative}
+.search-box input{
+  width:100%;padding:.72rem 1rem .72rem 2.5rem;border-radius:11px;border:1px solid var(--line);
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand-3);box-shadow:0 0 0 4px rgba(31,162,196,.15);outline:none}
+.search-box::before{content:"🔍";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.7;pointer-events:none}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.45rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.result-note{font-size:.86rem;color:var(--ink-3);margin-bottom:1rem}
+.no-result{display:none;padding:2rem;text-align:center;color:var(--ink-3);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* news list */
+.news-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.3rem;margin-bottom:.9rem;transition:border-color .2s,box-shadow .2s}
+.news-item:hover{border-color:#b9d8e6;box-shadow:var(--shadow)}
+.news-item h3{font-size:1.04rem;margin-bottom:.35rem;color:var(--ink)}
+.news-item p{font-size:.93rem;color:var(--ink-2);margin-bottom:.6rem}
+.news-foot{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--ink-3)}
+.act{
+  background:#f2f8fb;border:1px solid var(--line);color:var(--ink-2);
+  border-radius:9px;padding:.32rem .72rem;font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.act:hover{background:#e2f1f8;color:var(--brand)}
+.act.on{background:#fdece2;border-color:#f3d0b5;color:#a15c14}
+.act.liked{background:#e8f5ee;border-color:#b9e0c9;color:#1c7a45}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:1rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;gap:.9rem;align-items:center;justify-content:space-between;
+}
+.faq-q:hover{background:#f5fafd}
+.faq-q .ic{flex:none;width:24px;height:24px;border-radius:50%;background:#e7f3f9;color:var(--brand);display:grid;place-items:center;font-weight:800;transition:transform .22s,background .22s}
+.faq-item.open .faq-q .ic{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:420px;padding-bottom:1.1rem}
+.faq-a p{color:var(--ink-2);font-size:.94rem;margin:0}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative}
+.plan-card.featured{border-color:var(--brand-3);box-shadow:0 0 0 3px rgba(31,162,196,.14),var(--shadow)}
+.plan-card .price{font-size:1.55rem;font-weight:800;color:var(--brand);margin:.3rem 0 .6rem}
+.plan-card ul{list-style:none;padding:0;margin:0 0 1rem}
+.plan-card li{font-size:.92rem;color:var(--ink-2);padding:.32rem 0 .32rem 1.5rem;position:relative}
+.plan-card li::before{content:"✓";position:absolute;left:0;color:var(--brand-3);font-weight:800}
+.plan-card .btn{width:100%}
+
+/* quote band */
+.band{
+  background:linear-gradient(120deg,#0d4762,#146a8c 60%,#17809f);
+  color:#fff;border-radius:18px;padding:2.2rem;display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+}
+.band h2{color:#fff;margin-bottom:.5em}
+.band p{color:#cfe8f2;margin-bottom:0}
+.band figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.band .figcap{font-size:.78rem;color:#a9d3e3;margin-top:.4rem}
+
+/* footer */
+.site-footer{background:#0a2f42;color:#b9d4e0;padding:3rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#b9d4e0;font-size:.9rem}
+.site-footer a:hover{color:var(--accent-2)}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.site-footer p{font-size:.9rem;color:#93b6c5}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.83rem;color:#87acbc}
+
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,26px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(8,34,47,.55);display:grid;place-items:center;
+  padding:1.2rem;z-index:130;opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:var(--shadow-lg);transform:translateY(14px);transition:transform .22s;
+  max-height:86vh;overflow:auto;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{color:var(--brand);margin-bottom:.6rem}
+.modal p{font-size:.94rem;color:var(--ink-2)}
+.modal-close{float:right;border:0;background:#eef5f9;color:var(--ink-2);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem}
+.modal-close:hover{background:#e0eef6;color:var(--brand)}
+.modal textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;padding:.75rem;font-family:inherit;font-size:.93rem;resize:vertical}
+.modal textarea:focus{outline:none;border-color:var(--brand-3);box-shadow:0 0 0 4px rgba(31,162,196,.14)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:18px;bottom:20px;z-index:100;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 10px 26px rgba(14,77,107,.32);opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .25s,transform .25s,background .2s;
+}
+.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3.2rem 0 3.6rem}
+  .band{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  body{font-size:15.5px}
+  .menu-toggle{display:inline-flex}
+  .nav-links{
+    display:none;width:100%;flex-direction:column;gap:.15rem;margin-left:0;
+    padding:.6rem 0 .3rem;border-top:1px solid var(--line);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+  section{padding:2.7rem 0}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .band{padding:1.6rem}
+  .to-top{right:12px;bottom:14px}
+}
+@media (max-width:420px){
+  .hero-stats{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="logo" href="#top" aria-label="勘察加半岛地震修正首页">
+        <span class="dot" aria-hidden="true"></span>勘察加半岛地震修正
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview">修正概览</a></li>
+        <li><a href="#four-agency">四方机构</a></li>
+        <li><a href="#compare">参数对比</a></li>
+        <li><a href="#news">动态追踪</a></li>
+        <li><a href="#logic">修正逻辑</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-tag">● 数据观察站 · 更新于 2026 年 12 月 3 日</span>
+        <h1>美俄欧日<span>勘察加半岛地震修正</span>实录</h1>
+        <p>勘察加半岛位于太平洋板块向鄂霍次克板块俯冲的前缘，是全球地震活动最密集的区域之一。本页持续汇总美国、俄罗斯、欧洲与日本四地地震机构对同一批勘察加半岛地震事件的震级、震源深度与震源机制修正，梳理修正发生的时间脉络、技术依据与预警影响。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#compare">查看参数对比表</a>
+          <a class="btn btn-ghost" href="#news">浏览最新修正动态</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>4 家</b><small>专业地震机构并行发布</small></div>
+        <div class="stat"><b>3 类</b><small>震级、深度、机制解修正</small></div>
+        <div class="stat"><b>72 小时</b><small>震后重点修正窗口</small></div>
+        <div class="stat"><b>0.2 级</b><small>典型矩震级修订幅度</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Overview</span>
+        <h2>为什么勘察加半岛地震总被反复修正</h2>
+        <p>一次地震的最终参数并非在仪器启动那一刻就已成定局。勘察加半岛地震的修正，往往跨越速报、区域复核与全球统一解三个阶段，每一次修正都对应着传感器数据补齐、速度模型更替或反演策略调整。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>台站分布不均带来的初值偏差</h3>
+          <p>勘察加半岛东侧毗邻千岛—勘察加海沟，陆上近场台站稀疏，早期速报高度依赖远震体波与长周期面波。台站方位分布的不均匀，会直接影响深度解的分辨率与矩震级的收敛速度，从而在震后数小时内触发第一轮修正。</p>
+        </article>
+        <article class="card">
+          <h3>震源深度敏感度问题</h3>
+          <p>当震源深度超过一百公里时，远震深度震相组合的可用性下降，深度—走时折衷关系变强。多家机构对同一事件的深度修正幅度可达十公里量级，深度结论的差异又反过来影响破裂几何与海啸初始振幅的估算。</p>
+        </article>
+        <article class="card">
+          <h3>矩震级饱和与复合震源</h3>
+          <p>板缘地震常伴随多段破裂串联，体波振幅在短周期频段容易出现饱和现象。随着长周期与超长周期数据加入反演，震级修正方向通常是上调，但若识别出早期误判为单一破裂的多次子事件，则可能出现更精细的分配结果。</p>
+        </article>
+        <article class="card">
+          <h3>速度结构模型的地区差异</h3>
+          <p>各方采用的三维速度模型对俯冲板片形态的刻画并不一致，勘察加弧的板片倾角与厚度建模差异，会系统性地影响走时残差校正，进而形成稳定的机构间固定偏移，这也是同一地震四方答案不同的重要来源。</p>
+        </article>
+        <article class="card">
+          <h3>预警与信息发布的时间约束</h3>
+          <p>速报系统需要在数十秒内给出自动解，人工复核则在其后展开。修正不是对速报的否定，而是精度提升的自然结果。理解这一流程，有助于公众和港航、渔业等作业人群正确看待震级与深度数字的短期变化。</p>
+        </article>
+        <article class="card">
+          <h3>震源机制解的收敛</h3>
+          <p>初动极性与矩张量反演在数据有限时容易给出近似解，随着台站增多，节面位置与走向可被进一步约束。勘察加半岛地震多见逆冲兼斜滑型机制，机制解的修正会改变对板块耦合状态的判断。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="four-agency" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Four Agencies</span>
+        <h2>美国、俄罗斯、欧洲、日本四方机构修正要点</h2>
+        <p>四方机构在监测网络、反演流程与信息发布节奏上各有侧重。下表汇总近期勘察加半岛地震修正案例中的典型表现，便于读者建立横向认知。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card inst">
+          <div class="flagline" aria-hidden="true"></div>
+          <div class="inst-name">美国 · 国家地震信息中心</div>
+          <p>依托全球地震台网长周期数据，矩震级解收敛较快，长周期波形拟合是其主要修正手段。对深部俯冲带事件的深度修正相对保守。</p>
+          <table>
+            <tbody>
+              <tr><th>主要修正对象</th><td>矩震级、震源深度</td></tr>
+              <tr><th>典型修正窗口</th><td>震后 20 分钟至 48 小时</td></tr>
+              <tr><th>优势数据</th><td>长周期面波、远震体波</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="card inst">
+          <div class="flagline" aria-hidden="true"></div>
+          <div class="inst-name">俄罗斯 · 勘察加区域地震监测</div>
+          <p>作为近场主体，拥有陆上最密集的观测台站，对余震序列和浅源事件的分辨能力最强，震源深度的近场约束显著优于远场机构解。</p>
+          <table>
+            <tbody>
+              <tr><th>主要修正对象</th><td>震源深度、余震空间分布</td></tr>
+              <tr><th>典型修正窗口</th><td>震后即刻至 24 小时</td></tr>
+              <tr><th>优势数据</th><td>近场宽频带与强震动台</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="card inst">
+          <div class="flagline" aria-hidden="true"></div>
+          <div class="inst-name">欧洲 · 地中海地震中心</div>
+          <p>采用统一自动与人工复核流程，对欧亚台站数据整合充分。其报告中的震级修订常体现为小幅上调，并附带较完整的矩张量解。</p>
+          <table>
+            <tbody>
+              <tr><th>主要修正对象</th><td>震级、矩张量解</td></tr>
+              <tr><th>典型修正窗口</th><td>震后 30 分钟至 72 小时</td></tr>
+              <tr><th>优势数据</th><td>欧亚台网区域震相</td></tr>
+            </tbody>
+          </table>
+        </article>
+        <article class="card inst">
+          <div class="flagline" aria-hidden="true"></div>
+          <div class="inst-name">日本 · 气象厅与防灾研究机构</div>
+          <p>受到海啸预警业务需求的强约束，对近场海沟俯冲事件的深度与破裂尺度修正尤为敏感，深度修正常与海啸预警级别调整同步进行。</p>
+          <table>
+            <tbody>
+              <tr><th>主要修正对象</th><td>深度、破裂尺度、海啸初值</td></tr>
+              <tr><th>典型修正窗口</th><td>震后 10 分钟至 12 小时</td></tr>
+              <tr><th>优势数据</th><td>海啸仪、海底压力计</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Comparison</span>
+        <h2>典型事件参数修正对比</h2>
+        <p>以下为四家机构在若干勘察加半岛地震事件上的修正轨迹示例。数值用于说明修正幅度与机构间差异的量级，实际部署时可持续更新。</p>
+      </div>
+      <div class="table-scroll">
+        <table class="compare">
+          <caption>勘察加半岛地震修正记录（示例事件）</caption>
+          <thead>
+            <tr>
+              <th scope="col">事件</th>
+              <th scope="col">美方首报→修正</th>
+              <th scope="col">俄方首报→修正</th>
+              <th scope="col">欧方首报→修正</th>
+              <th scope="col">日方首报→修正</th>
+              <th scope="col">主要修正原因</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>事件 A · 近海逆冲</td>
+              <td>7.1 → 7.3</td>
+              <td>7.0 → 7.2</td>
+              <td>7.1 → 7.2</td>
+              <td>7.0 → 7.2</td>
+              <td>长周期面波补充，震级上调</td>
+            </tr>
+            <tr>
+              <td>事件 B · 中源深震</td>
+              <td>深度 120 → 108 km</td>
+              <td>深度 95 → 112 km</td>
+              <td>深度 110 → 105 km</td>
+              <td>深度 100 → 106 km</td>
+              <td>近场台站补齐，深度向浅调整</td>
+            </tr>
+            <tr>
+              <td>事件 C · 复合破裂</td>
+              <td>单次 6.8 → 双次 6.6 + 6.9</td>
+              <td>单次 6.7 → 双次 6.5 + 6.9</td>
+              <td>单次 6.8 → 双次 6.7 + 6.9</td>
+              <td>单次 6.7 → 双次 6.6 + 6.8</td>
+              <td>破裂过程识别，事件拆分</td>
+            </tr>
+            <tr>
+              <td>事件 D · 海沟外缘</td>
+              <td>机制正断层 → 兼顾走滑</td>
+              <td>机制正断层 → 走滑分量增强</td>
+              <td>机制正断层 → 兼顾走滑</td>
+              <td>机制正断层 → 走滑分量增强</td>
+              <td>矩张量反演数据增密</td>
+            </tr>
+            <tr>
+              <td>事件 E · 远场弱震级</td>
+              <td>5.4 → 5.7</td>
+              <td>5.3 → 5.6</td>
+              <td>5.5 → 5.8</td>
+              <td>5.4 → 5.7</td>
+              <td>区域衰减校正更新</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:1rem;font-size:.9rem;color:var(--ink-3)">提示：机构间首报差异通常来自台站几何与滤波频段，修正后各方结果多会逐步靠拢，但受速度模型影响，仍可能保留 0.1 至 0.2 级的稳定偏移。</p>
+    </div>
+  </section>
+
+  <section id="news" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Tracking</span>
+        <h2>修正动态追踪与检索</h2>
+        <p>使用关键词检索或机构标签筛选，快速定位与勘察加半岛地震修正相关的追踪条目。支持点赞与收藏，状态会在当前页面内保留。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="sr-only" for="searchInput" style="position:absolute;left:-9999px">搜索修正动态</label>
+          <input id="searchInput" type="search" placeholder="搜索：深度修正、矩震级、海啸预警……" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="机构筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="us">美国</button>
+          <button class="chip" data-filter="ru">俄罗斯</button>
+          <button class="chip" data-filter="eu">欧洲</button>
+          <button class="chip" data-filter="jp">日本</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote">共显示 8 条追踪条目</p>
+
+      <div id="newsList">
+        <article class="news-item" data-tag="us" data-text="美国 矩震级 长周期面波 修正 勘察加">
+          <h3>美方矩震级由 7.1 修订为 7.3，长周期面波拟合更新</h3>
+          <p>补入两组远震长周期数据后，矩震级解收敛至更高值。修正说明指出短周期体波在破裂早期存在过饱和，最终震级更适合用于震源半径与破裂能量的判断，事件位于勘察加半岛东南近海的板缘逆冲段。</p>
+          <div class="news-foot">
+            <span class="badge">美国</span><span>2026-12-01</span>
+            <button class="act like-btn">👍 赞 <span class="count">36</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="news-item" data-tag="ru" data-text="俄罗斯 震源深度 近场 台站 余震 修正">
+          <h3>俄方近场台站补齐，震源深度由 95 公里回调至 112 公里</h3>
+          <p>勘察加区域台网在震后一小时完成数据回传，新增近场震相明显改善了深度约束。深度回调后，余震空间分布与俯冲板片形态更为吻合，浅部误判的假设被进一步排除，区域余震概率模型同步更新。</p>
+          <div class="news-foot">
+            <span class="badge">俄罗斯</span><span>2026-12-01</span>
+            <button class="act like-btn">👍 赞 <span class="count">28</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="news-item" data-tag="jp" data-text="日本 海啸预警 深度 修正 近场">
+          <h3>日方同步调整海啸预警级别，深度修正牵动初始振幅估计</h3>
+          <p>震源深度向浅部修正后，近场海啸初始振幅估计相应上调，预警级别在复核阶段作出调整。日方机构强调，海啸预警对深度与破裂尺度的敏感性高于震级本身，深度修正的意义不止于数字更新。</p>
+          <div class="news-foot">
+            <span class="badge">日本</span><span>2026-11-30</span>
+            <button class="act like-btn">👍 赞 <span class="count">45</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="news-item" data-tag="eu" data-text="欧洲 矩张量 震源机制 反演 修正">
+          <h3>欧方发布更新矩张量解，节面走向修正约 8 度</h3>
+          <p>随着欧亚台网区域震相纳入反演，节面走向与倾角的约束增强。更新后的机制解显示斜滑分量较首报更加明显，这一变化对判断该段俯冲带的板块耦合状态具有参考价值。</p>
+          <div class="news-foot">
+            <span class="badge">欧洲</span><span>2026-11-30</span>
+            <button class="act like-btn">👍 赞 <span class="count">19</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="news-item" data-tag="us ru" data-text="复合破裂 事件拆分 震级 修正">
+          <h3>复合破裂识别：单一事件被拆分为两次子事件</h3>
+          <p>美俄双方在后续复盘中均识别出两次时间间隔较短的子破裂，单一事件被拆分为 6.6 与 6.9 两级。拆分后，各子事件的震源位置与破裂方向更清晰，对余震序列的归因也更准确。</p>
+          <div class="news-foot">
+            <span class="badge orange">美俄</span><span>2026-11-29</span>
+            <button class="act like-btn">👍 赞 <span class="count">52</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="news-item" data-tag="ru jp" data-text="海沟 外缘 正断层 走滑 机制 修正">
+          <h3>海沟外缘事件机制解修正，走滑分量被普遍抬高</h3>
+          <p>针对勘察加半岛海沟外缘的一次中强事件，俄日双方均提高了走滑分量的权重。修正后机制解与海底形变模型的拟合度提升，说明该段外缘斜坡的应力状态比此前估计更为复杂。</p>
+          <div class="news-foot">
+            <span class="badge">俄日</span><span>2026-11-29</span>
+            <button class="act like-btn">👍 赞 <span class="count">23</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="news-item" data-tag="eu us" data-text="衰减校正 区域 震级 修正 弱震">
+          <h3>区域衰减校正更新，弱震级事件普遍上调 0.2 至 0.3 级</h3>
+          <p>基于新观测数据重建的区域衰减关系，使远场震级估计整体上移。小幅震级修正虽不改变灾害评估结论，却对区域目录的完整性与震级—频度关系统计产生系统性影响。</p>
+          <div class="news-foot">
+            <span class="badge">美欧</span><span>2026-11-28</span>
+            <button class="act like-btn">👍 赞 <span class="count">17</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="news-item" data-tag="jp eu" data-text="震源深度 折衷关系 远震 深度震相 修正">
+          <h3>深度—走时折衷关系复盘：远场深度修正为何总是偏大</h3>
+          <p>对比四家机构的深度修正序列可见，远场机构的深度修正幅度普遍大于近场机构。原因在于远震深度震相的可用性受震级与信噪比限制，折衷关系被放大，而近场台站能提供更直接的深度约束。</p>
+          <div class="news-foot">
+            <span class="badge">日欧</span><span>2026-11-27</span>
+            <button class="act like-btn">👍 赞 <span class="count">31</span></button>
+            <button class="act fav-btn">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="no-result" id="noResult">未找到匹配的追踪条目，请更换关键词或切换机构筛选。</div>
+    </div>
+  </section>
+
+  <section id="logic">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Methodology</span>
+        <h2>地震参数修正的技术逻辑</h2>
+        <p>修正并非随意改数，而是一条有据可循的推断链：新数据进入、模型重算、残差检验、置信区间评估，最终形成发布结果。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="badge">第一步</span>
+          <h3>数据汇集与质控</h3>
+          <p>震后数分钟至数小时，全球、区域与近场台站数据持续回传，需要进行仪器响应校正、异常值剔除与时间对齐。质控环节决定了后续反演的可信度，也是许多早期修正的直接触发点。</p>
+        </article>
+        <article class="card">
+          <span class="badge">第二步</span>
+          <h3>震相拾取与定位</h3>
+          <p>随着震相数量增加，震源位置与深度的后验分布会明显收窄。勘察加半岛俯冲带的速度模型差异仍是主要不确定性来源，尤其在板片界面附近，走时残差的系统偏差需要单独校正。</p>
+        </article>
+        <article class="card">
+          <span class="badge">第三步</span>
+          <h3>震级重新标定</h3>
+          <p>矩震级由地震矩求出，频段选择与滤波窗长对结果有影响。四方机构在频段选择上的策略差异，构成了震级修正幅度差异的主要原因，也解释了为何修正后数值常小幅上调。</p>
+        </article>
+        <article class="card">
+          <span class="badge">第四步</span>
+          <h3>机制解反演</h3>
+          <p>矩张量反演需要足够多的自由度和良好的方位覆盖。数据增密后，节面走向、倾角与滑动角的误差范围收紧，机制解修正往往伴随着对区域应力场认识的更新。</p>
+        </article>
+        <article class="card">
+          <span class="badge">第五步</span>
+          <h3>破裂过程建模</h3>
+          <p>对于强震，有限断层反演可揭示破裂的多段性与滑动分布。复合破裂的识别会导致事件拆分，这是最具结构性的修正类型，对余震归因与海啸源模型都有直接影响。</p>
+        </article>
+        <article class="card">
+          <span class="badge">第六步</span>
+          <h3>影响评估与发布</h3>
+          <p>参数修正最终需转化为可操作的信息：预警级别、余震概率、海啸研判。发布环节强调不确定性表达，避免公众将数字变化误读为监测失误。</p>
+        </article>
+      </div>
+
+      <div class="band" style="margin-top:2.2rem">
+        <div>
+          <h2>建立自己的修正追踪机制</h2>
+          <p>对科研团队、港航企业与应急管理部门而言，持续比对四方机构的修正序列，比紧盯单一首报数值更有价值。我们提供数据订阅与修正提醒，帮助使用者把握参数收敛的完整过程。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="openReport">提交修正线索</button>
+            <button class="btn btn-ghost" id="copyLink" style="border-color:rgba(255,255,255,.5)">复制本页链接</button>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="勘察加半岛雪山与火山地貌，对应板块俯冲带地震监测区域" loading="lazy">
+          <figcaption class="figcap">勘察加半岛火山群与近海俯冲带，是地震参数修正研究的重要现场。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于勘察加半岛地震修正的常见疑问</h2>
+        <p>点击问题展开答案，了解震级、深度与机制解修正的基本常识。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么一次地震的震级会被修正多次？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>震后数据是逐步汇集的。速报依赖有限台站，随着近场与全球数据陆续回传，矩震级与深度解会被重新计算。勘察加半岛位于俯冲带，深震与复合震源较多，往往需要数轮修正才能收敛到稳定结果。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">美俄欧日的修正结果为何不完全一致？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>差异来自台站分布几何、震相使用数量、速度结构模型和反演频段的选择。近场机构对深度约束更强，远场机构在长周期震级上更稳，因此修正后各方结果会靠拢，但仍可能保留小幅稳定偏移。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">震源深度修正对海啸判断意味着什么？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>海啸初始振幅对震源深度与破裂尺度非常敏感。深度向浅部修正通常意味着近场海啸风险上调，预警级别也可能随之调整。这也是海啸业务机构格外重视深度修正的原因。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">震级上调 0.2 级是否意味着震感明显增强？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>震级是能量的对数表达，0.2 级的差别在地面震动上通常不显著。修正更多反映的是测量精度提升，而非灾害后果的实质变化。公众应结合烈度与距离信息理解影响。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">普通读者如何跟进修正信息？<span class="ic" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议以同一机构的连续版本为主线，横向对照其他机构的相近结果，并留意发布说明中的修正理由。关注深度、机制解与破裂过程的描述，比单纯比较震级数字更能把握事件全貌。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>勘察加半岛地震修正数据观察站</h3>
+        <p>专注追踪美国、俄罗斯、欧洲与日本四方机构对勘察加半岛地震的震级、震源深度与震源机制修正，提供可复核的参数序列与解读。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#overview">修正概览</a></li>
+          <li><a href="#four-agency">四方机构</a></li>
+          <li><a href="#compare">参数对比</a></li>
+          <li><a href="#news">动态追踪</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>研究方向</h3>
+        <ul>
+          <li><a href="#logic">震源深度修正</a></li>
+          <li><a href="#logic">矩震级重标定</a></li>
+          <li><a href="#logic">复合破裂识别</a></li>
+          <li><a href="#faq">海啸预警影响</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul>
+          <li><a href="mailto:data@kamchatka-quake-revision.cn">data@kamchatka-quake-revision.cn</a></li>
+          <li><a href="#news">修正线索提交</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 勘察加半岛地震修正数据观察站 · 内容用于科普与数据追踪参考</span>
+      <span>更新日期：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">提交修正线索</h3>
+    <p>如果你掌握勘察加半岛地震参数修正的一手信息或复核记录，欢迎在此提交。提交内容将用于后续追踪条目整理。</p>
+    <label for="reportText" style="font-size:.86rem;font-weight:700;color:var(--ink-2);display:block;margin:.6rem 0 .35rem">线索描述</label>
+    <textarea id="reportText" placeholder="例如：某机构将震源深度由 100 公里修正为 108 公里，附发布说明要点……"></textarea>
+    <div style="display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap">
+      <button class="btn btn-primary" id="submitReport" style="background:var(--brand);color:#fff">提交线索</button>
+      <button class="btn btn-ghost" id="cancelReport" style="background:#eef5f9;color:var(--ink-2);border-color:var(--line)">取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('menuToggle');
+  var nav = document.getElementById('navLinks');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 搜索与标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#newsList .news-item'));
+  var noResult = document.getElementById('noResult');
+  var resultNote = document.getElementById('resultNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function(item){
+      var tags = (item.getAttribute('data-tag') || '').split(' ');
+      var text = ((item.getAttribute('data-text') || '') + ' ' + item.textContent).toLowerCase();
+      var tagOk = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var qOk = q === '' || text.indexOf(q) !== -1;
+      var visible = tagOk && qOk;
+      item.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    noResult.style.display = shown === 0 ? 'block' : 'none';
+    resultNote.textContent = '共显示 ' + shown + ' 条追踪条目' + (activeFilter !== 'all' ? '（机构筛选已启用）' : '');
+  }
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var n = parseInt(countEl.textContent, 10);
+      if(btn.classList.toggle('liked')){
+        countEl.textContent = n + 1;
+        showToast('已点赞，感谢你的反馈');
+      } else {
+        countEl.textContent = n;
+        showToast('已取消点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.toggle('on')){
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏');
+      } else {
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 弹窗 */
+  var mask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(){ mask.classList.add('show'); }
+  function closeModal(){ mask.classList.remove('show'); }
+  document.getElementById('openReport').addEventListener('click', openModal);
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  document.getElementById('cancelReport').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  document.getElementById('submitReport').addEventListener('click', function(){
+    var txt = document.getElementById('reportText').value.trim();
+    if(txt.length < 8){
+      showToast('请填写不少于 8 个字的线索描述');
+      return;
+    }
+    closeModal();
+    document.getElementById('reportText').value = '';
+    showToast('线索已提交，我们将在复核后更新追踪条目');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); }, function(){ fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('页面链接已复制'); }
+    catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* 导航高亮 */
+  var sections = ['overview','four-agency','compare','news','logic','faq'];
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, { rootMargin:'-45% 0px -50% 0px', threshold:0 });
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) io.observe(el);
+    });
+  }
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
